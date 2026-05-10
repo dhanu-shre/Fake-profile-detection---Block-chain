@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Blockchain Prediction Ledger</h2>
+    <p>Every prediction is saved as a hashed block to make tampering detectable.</p>
+    <p><strong>Chain Status:</strong> <span class="{{ 'safe' if chain_ok else 'danger' }}">{{ "Valid" if chain_ok else "Invalid" }}</span></p>
+</section>
+
+<section class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Index</th>
+                <th>Profile ID</th>
+                <th>Timestamp</th>
+                <th>Hash (short)</th>
+                <th>Previous Hash (short)</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for block in blocks %}
+            <tr>
+                <td>{{ block.index }}</td>
+                <td>{{ block.profile_id }}</td>
+                <td>{{ block.timestamp }}</td>
+                <td>{{ block.hash[:14] }}...</td>
+                <td>{{ block.previous_hash[:14] }}...</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">No chain data available.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

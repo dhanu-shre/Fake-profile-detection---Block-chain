@@ -1,0 +1,50 @@
+[
+  {
+    "index": 0,
+    "timestamp": 1776176837.291507,
+    "profile_id": "GENESIS",
+    "payload": {
+      "message": "genesis"
+    },
+    "previous_hash": "0",
+    "hash": "e572fbbde025296ae5501019148122ba561a83e0524599d23fd272e5fa099182"
+  },
+  {
+    "index": 1,
+    "timestamp": 1776180161.785462,
+    "profile_id": "PF-AF05F07CA5",
+    "payload": {
+      "label": "Likely Genuine",
+      "confidence": 55.15,
+      "risk_score": 44.85,
+      "key_flags": [
+        "Very new account",
+        "High report history"
+      ],
+      "platform": "Instagram",
+      "checked_at": "2026-04-14 20:52:41"
+    },
+    "previous_hash": "e572fbbde025296ae5501019148122ba561a83e0524599d23fd272e5fa099182",
+    "hash": "0e524080398cfe5f5a4b5a394f45a25321ffa1a723ffbe9fb88ab7711ff9f7f1"
+  },
+  {
+    "index": 2,
+    "timestamp": 1776180632.3163986,
+    "profile_id": "PF-7772902238",
+    "payload": {
+      "label": "Likely Fake",
+      "confidence": 84.47,
+      "risk_score": 84.47,
+      "key_flags": [
+        "Very new account",
+        "No profile picture",
+        "Automated-style username pattern",
+        "High report history"
+      ],
+      "platform": "Instagram",
+      "checked_at": "2026-04-14 21:00:32"
+    },
+    "previous_hash": "0e524080398cfe5f5a4b5a394f45a25321ffa1a723ffbe9fb88ab7711ff9f7f1",
+    "hash": "d3cbf809e3b450b3f7e92c7f703bffb2be42ba2d881ab56941f5b5d98061f5d1"
+  }
+]

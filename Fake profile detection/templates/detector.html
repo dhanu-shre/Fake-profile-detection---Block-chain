@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Profile Detector</h2>
+    <p>Enter account behavior signals and let the neural-ML engine estimate fake profile probability.</p>
+
+    <form method="post" class="form-grid">
+        <label>Platform
+            <select name="platform">
+                <option>Instagram</option>
+                <option>Facebook</option>
+                <option>X/Twitter</option>
+                <option>TikTok</option>
+                <option>LinkedIn</option>
+            </select>
+        </label>
+        <label>Followers <input type="number" name="followers" required min="0"></label>
+        <label>Following <input type="number" name="following" required min="0"></label>
+        <label>Posts <input type="number" name="posts" required min="0"></label>
+        <label>Account Age (days) <input type="number" name="account_age_days" required min="1"></label>
+        <label>Bio Length <input type="number" name="bio_length" required min="0"></label>
+        <label>Username Digit Ratio (0-1) <input type="number" name="username_digit_ratio" step="0.01" min="0" max="1"></label>
+        <label>Avg Post Interval (days) <input type="number" name="avg_post_interval_days" step="0.1" min="0.1"></label>
+        <label>Engagement Rate (%) <input type="number" name="engagement_rate" step="0.1" min="0"></label>
+        <label>Reported Count <input type="number" name="reported_count" min="0"></label>
+
+        <label>Profile Picture
+            <select name="profile_pic">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </label>
+        <label>Verified
+            <select name="verified">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </label>
+        <label>URL in Bio
+            <select name="url_in_bio">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </label>
+        <button class="btn primary" type="submit">Analyze Profile</button>
+    </form>
+</section>
+
+{% if result %}
+<section class="card result">
+    <h3>Detection Report - {{ profile_id }}</h3>
+    <p><strong>Platform:</strong> {{ result.platform }}</p>
+    <p><strong>Status:</strong> <span class="{{ 'danger' if result.label == 'Likely Fake' else 'safe' }}">{{ result.label }}</span></p>
+    <p><strong>Confidence:</strong> {{ result.confidence }}%</p>
+    <p><strong>Risk Score:</strong> {{ result.risk_score }} / 100</p>
+    <p><strong>Checked At:</strong> {{ result.checked_at }}</p>
+    <h4>Key Flags</h4>
+    <ul>
+        {% for flag in result.key_flags %}
+            <li>{{ flag }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+{% endblock %}

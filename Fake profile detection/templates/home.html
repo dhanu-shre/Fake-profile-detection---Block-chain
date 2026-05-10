@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>Catch Fake Social Profiles Before They Cause Harm</h1>
+    <p>High-speed AI screening for Instagram, Facebook, X/Twitter, and more with tamper-proof blockchain logging.</p>
+    <div class="cta-row">
+        <a class="btn primary" href="{{ url_for('detector_page') }}">Start Detection</a>
+        <a class="btn ghost" href="{{ url_for('analytics') }}">View Analytics</a>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="card">
+        <h3>Total Scans</h3>
+        <p class="big">{{ total_checks }}</p>
+    </article>
+    <article class="card">
+        <h3>Likely Fake</h3>
+        <p class="big danger">{{ fake_hits }}</p>
+    </article>
+    <article class="card">
+        <h3>Likely Genuine</h3>
+        <p class="big safe">{{ genuine_hits }}</p>
+    </article>
+    <article class="card">
+        <h3>Blockchain Health</h3>
+        <p class="big {{ 'safe' if chain_health else 'danger' }}">{{ "Secure" if chain_health else "Compromised" }}</p>
+    </article>
+</section>
+{% endblock %}

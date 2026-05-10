@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stats-grid">
+    <article class="card"><h3>Total Analyses</h3><p class="big">{{ total }}</p></article>
+    <article class="card"><h3>Likely Fake</h3><p class="big danger">{{ fake_count }}</p></article>
+    <article class="card"><h3>Likely Genuine</h3><p class="big safe">{{ genuine_count }}</p></article>
+    <article class="card"><h3>Average Risk</h3><p class="big">{{ avg_risk }}%</p></article>
+    <article class="card"><h3>Peak Risk</h3><p class="big">{{ highest_risk }}%</p></article>
+</section>
+
+<section class="card">
+    <h2>Latest 10 Reports</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Profile ID</th>
+                <th>Platform</th>
+                <th>Label</th>
+                <th>Risk Score</th>
+                <th>Confidence</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in latest %}
+            <tr>
+                <td>{{ item.profile_id }}</td>
+                <td>{{ item.platform }}</td>
+                <td class="{{ 'danger' if item.label == 'Likely Fake' else 'safe' }}">{{ item.label }}</td>
+                <td>{{ item.risk_score }}</td>
+                <td>{{ item.confidence }}%</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">No reports yet. Run detection first.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
